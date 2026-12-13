@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BVPS: demonstração de layout</title>
+<meta name="claude:search" content="Demonstração de layout do novo site do Blog da Biblioteca Virtual do Pensamento Social, com os posts mais recentes. Tem home com destaque, editorias coloridas, grade de publicações com as artes de cada post, páginas de leitura e busca. Parece um site de revista acadêmica ou de jornalismo independente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1B1A17;--mut:#5C5A55;--red:#A7292B;--blue:#1F2BFF;--green:#007B00;--orange:#B83A00;--line:#E4E0D6;--serif:'Source Serif 4',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.top{background:var(--red);color:#fff;font-size:13px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;padding-block:9px}
+.top nav{display:flex;flex-wrap:wrap;gap:18px}
+header .wrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding-block:18px 8px}
+header img{width:100%;max-width:600px;height:auto;display:block}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tools input{font:inherit;font-size:16px;padding:10px 16px;border:1.5px solid var(--ink);border-radius:999px;width:300px;max-width:100%;min-height:44px}
+.pill{font-weight:600;font-size:14px;padding:12px 20px;border-radius:999px;background:var(--red);color:#fff;min-height:44px;display:inline-flex;align-items:center;border:0;cursor:pointer;font-family:inherit}
+.pill:hover{color:#fff;opacity:.9}
+.ed{position:sticky;top:0;z-index:5;background:#fff;border-block:1.5px solid var(--ink);margin-top:14px}
+.ed .wrap{display:flex;gap:4px 24px;overflow-x:auto;font-weight:600;font-size:14px;white-space:nowrap}
+.ed a{padding:13px 0;display:flex;gap:7px;align-items:center;flex:none}.ed .wrap{scrollbar-width:none}.ed .wrap::-webkit-scrollbar{display:none}
+.ed a.on{color:var(--red)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.c-b{color:var(--blue)}.c-g{color:var(--green)}.c-o{color:var(--orange)}.c-r{color:var(--red)}
+.b-b{background:var(--blue)}.b-g{background:var(--green)}.b-o{background:#FF4600}.b-r{background:var(--red)}.b-k{background:var(--ink)}
+main{padding:34px 0 0;display:flex;flex-direction:column;gap:54px}
+.kick{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.by{font-size:13px;color:var(--mut)}
+.hero{display:flex;flex-wrap:wrap;gap:36px;align-items:center}
+.hero>a{flex:1 1 380px;max-width:520px}
+.hero img,.card img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;display:block;border-radius:5px;background:#F4F0E4}
+.hero div{flex:999 1 380px;display:flex;flex-direction:column;gap:14px}
+.hero h1{margin:0;font:700 clamp(32px,4.5vw,48px)/1.05 var(--serif);letter-spacing:-.5px}
+.hero p{margin:0;font:21px/1.45 var(--serif);color:#3D3B37}
+.tag{align-self:flex-start;color:#fff;padding:5px 11px;border-radius:999px}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;border-top:1.5px solid var(--ink);padding-top:26px}
+.mini article{display:flex;gap:16px;align-items:flex-start}
+.mini article>a{flex:none}.mini img{width:104px;height:104px;object-fit:cover;object-position:top;border-radius:4px;flex:none;background:#F4F0E4}
+.mini h2{margin:4px 0;font:600 20px/1.2 var(--serif)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.sh h2{margin:0;font:700 32px/1.1 var(--serif)}
+.sh a{font-size:14px;font-weight:600;color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:36px 28px}
+.card{display:flex;flex-direction:column;gap:7px}
+.card h3{margin:0;font:600 21px/1.2 var(--serif)}
+.more{margin:30px auto 0;display:flex;background:var(--ink)}
+.series{background:#FFF1E8;border-radius:8px;padding:30px}
+.series .grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.ser{display:flex;gap:14px;align-items:center;background:#fff;border-radius:6px;padding:12px}
+.ser img{width:84px;height:84px;object-fit:cover;object-position:top;border-radius:4px;flex:none}
+.ser strong{font:600 19px/1.2 var(--serif);display:block}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.box{border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.box h2{margin:0;font:700 22px/1.2 var(--serif)}
+.ag a{display:flex;gap:12px;align-items:baseline}.ag strong{color:var(--green);min-width:54px}
+.nl{background:var(--blue);color:#fff}
+.nl form{display:flex;gap:8px;flex-wrap:wrap}
+.nl input{flex:1 1 160px;font:inherit;font-size:16px;padding:10px 14px;border:0;border-radius:999px;min-height:44px}
+.nl button{background:#fff;color:var(--blue)}
+footer{margin-top:64px;background:var(--red);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;padding-block:40px}
+footer .about{flex:1 1 320px;display:flex;gap:20px;align-items:flex-start}
+footer img{height:96px;width:auto;flex:none;object-fit:contain;filter:brightness(0) invert(1)}
+footer .fcols{display:flex;flex-wrap:wrap;gap:28px 56px}footer nav{display:flex;flex-direction:column;gap:7px;font-size:14px}footer nav h2{margin:0 0 4px;font:700 13px/1.3 Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;opacity:.85}
+footer a:hover{color:#fff;text-decoration:underline}
+.note{font-size:12px;color:var(--mut);text-align:center;padding:10px}
+/* artigo */
+.art{max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.art h1{margin:0;font:700 clamp(30px,4.5vw,44px)/1.08 var(--serif);letter-spacing:-.4px}
+.art .lead{margin:0;font:italic 20px/1.5 var(--serif);color:#3D3B37}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);border-block:1px solid var(--line);padding:12px 0}
+.body{font:18.5px/1.7 var(--serif)}
+.body p{margin:0 0 1.1em}
+.body img{max-width:100%;height:auto;display:block;margin:10px auto;border-radius:4px}
+.body figure{margin:1.4em 0}.body figcaption{font:13px/1.45 Inter,sans-serif;color:var(--mut);text-align:center;margin-top:6px}
+.body blockquote{margin:1.4em 0;padding:0 0 0 1.2em;border-left:3px solid var(--red);font-style:italic;color:#3D3B37}
+.body a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.body h2,.body h3,.body h4{font-family:var(--serif);line-height:1.2;margin:1.4em 0 .5em}
+.body table{border-collapse:collapse;font:14px/1.4 Inter,sans-serif;display:block;overflow-x:auto}
+.body td,.body th{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.body hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.orig{font-size:14px;color:var(--mut)}.orig a{color:var(--blue);text-decoration:underline}
+.back{font-size:14px;font-weight:600;color:var(--red);align-self:flex-start}
+.empty{color:var(--mut);font-size:16px}
+@media(max-width:600px){.hero p{font-size:18px}.series{padding:20px}.top nav{display:none}}
+</style>
+</head>
+<body>
+<div style="background:#1B1A17;color:#fff;font-size:13px;text-align:center;padding:7px 12px">Demonstração de layout. Os textos completos estão no <a href="https://blogbvps.com" target="_blank" rel="noopener" style="text-decoration:underline">blog do BVPS</a>.</div>
+<div class="top"><div class="wrap"><span>Biblioteca Virtual do Pensamento Social · NEPS · UFRJ, UFF, UFRRJ, UERJ</span>
+<nav aria-label="Institucional"><a href="https://blogbvps.com/a-biblioteca/" target="_blank" rel="noopener">Sobre</a><a href="https://blogbvps.com/equipe/" target="_blank" rel="noopener">Expediente</a><a href="https://blogbvps.com/normas-para-publicacao/" target="_blank" rel="noopener">Normas para publicação</a><a href="https://blogbvps.com/banco-de-ementas/" target="_blank" rel="noopener">Banco de ementas</a><a href="https://blogbvps.com/contato/" target="_blank" rel="noopener">Contato</a><a href="https://www.instagram.com/blogbvps/" target="_blank" rel="noopener">Instagram</a></nav></div></div>
+<header><div class="wrap">
+<a href="#inicio" aria-label="Página inicial do BVPS"><img src="i/header.png" alt="Ilustração do BVPS com desenhos coloridos e o nome Blog da Biblioteca Virtual do Pensamento Social"></a>
+<div class="tools"><label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar no blog</label>
+<input id="q" type="search" placeholder="Buscar textos, autores, séries"><a class="pill" href="#boletim">Assine o boletim</a></div>
+</div></header>
+<nav class="ed" aria-label="Editorias"><div class="wrap" id="ed"></div></nav>
+<div class="wrap"><main id="app"><p class="empty">Carregando os posts…</p></main></div>
+<footer><div class="wrap"><div class="about"><img src="i/logo.png" alt=""><p style="margin:0;font-size:14px;max-width:420px">Blog da Biblioteca Virtual do Pensamento Social, ligado ao NEPS (UFRJ, UFF, UFRRJ, UERJ). Publicando sobre o pensamento social brasileiro desde 2017.</p></div>
+<div class="fcols">
+<nav aria-label="Institucional"><h2>O BVPS</h2><a href="https://blogbvps.com/a-biblioteca/" target="_blank" rel="noopener">A biblioteca</a><a href="https://blogbvps.com/sobre-2/" target="_blank" rel="noopener">Sobre o blog</a><a href="https://blogbvps.com/equipe/" target="_blank" rel="noopener">Expediente</a><a href="https://blogbvps.com/normas-para-publicacao/" target="_blank" rel="noopener">Normas para publicação</a><a href="https://blogbvps.com/banco-de-ementas/" target="_blank" rel="noopener">Banco de ementas</a><a href="https://blogbvps.com/contato/" target="_blank" rel="noopener">Contato</a></nav>
+<nav aria-label="Publicações"><h2>Publicações</h2><a href="#ed-colunas">Colunas</a><a href="#ed-resenhas">Resenhas</a><a href="#ed-series">Séries</a><a href="#ed-edicoes">Edições</a><a href="https://blogbvps.com/bvps-colecao/" target="_blank" rel="noopener">E-books</a><a href="#todas">Todas as publicações</a></nav>
+<nav aria-label="Acompanhe"><h2>Acompanhe</h2><a href="https://www.instagram.com/blogbvps/" target="_blank" rel="noopener">Instagram</a><a href="https://chat.whatsapp.com/BnL2b09iiguHfI04D9E7Zz" target="_blank" rel="noopener">Lista no WhatsApp</a><a href="https://blogbvps.com/assine-a-bvps/" target="_blank" rel="noopener">Assine a BVPS</a></nav>
+</div></div>
+<p class="note" style="color:#fff;opacity:.85">Demonstração de layout, sem fins comerciais. Textos e imagens pertencem aos autores e ao BVPS; os textos completos estão em blogbvps.com.</p></footer>
+<script>
+{
+const ED=[
+ ['colunas','Colunas','b',/coluna|primeiros|ortiz|desassossegos|ressurg/i],
+ ['resenhas','Resenhas','b',/resenha/i],
+ ['entrevistas','Entrevistas','r',/entrevista/i],
+ ['ideias','Ideias','r',/ideias/i],
+ ['efemerides','Efemérides','g',/efem|celebra|centen/i],
+ ['series','Séries','o',/série|serie|back to|nordeste|centen/i],
+ ['edicoes','Edições','o',/edi[cç]|autorais|sociológicas/i],
+ ['agenda','Recomenda e Agenda','g',/recomenda|agenda|divulga/i],
+ ['homenagens','Homenagens','k',/homenage/i]];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const M=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const dt=d=>{const[y,m,dd]=d.split('-');return `${+dd} ${M[m-1]} ${y}`};
+const dts=d=>{const[y,m,dd]=d.split('-');return `${dd} ${M[m-1]}`};
+const app=document.getElementById('app'),q=document.getElementById('q');
+let P=[],shown=12,BODY=null,started=false;
+const inEd=(p,e)=>p.c.some(c=>e[3].test(c[1]))||e[3].test(p.k);
+const img=(p,cls='')=>p.img?`<img src="${esc(p.img)}" alt="" loading="lazy"${cls}>`:`<div style="aspect-ratio:1;background:#F4F0E4;border-radius:5px;display:grid;place-items:center"><img src="i/logo.png" alt="" style="width:auto;height:40%;aspect-ratio:auto;background:none;opacity:.5"></div>`;
+const card=p=>`<article class="card"><a href="#p-${p.id}">${img(p)}</a><span class="kick c-${p.col}" style="margin-top:4px">${esc(p.k)}</span><h3><a href="#p-${p.id}">${esc(p.t)}</a></h3><span class="by">por ${esc(p.a)} · ${dts(p.d)}</span></article>`;
+document.getElementById('ed').innerHTML=ED.map(e=>`<a href="#ed-${e[0]}" data-ed="${e[0]}"><span class="dot b-${e[2]}"></span>${e[1]}</a>`).join('');
+const isAgenda=p=>/recomenda|agenda|divulga/i.test(p.k);
+function home(){
+ const main=P.filter(p=>!isAgenda(p)&&p.img);
+ const h=main[0],mini=main.slice(1,4),used=new Set([h,...mini].map(p=>p.id));
+ const rest=P.filter(p=>!used.has(p.id)&&!isAgenda(p));
+ const ser={};for(const p of P){for(const c of p.c){if(/série|serie|centen|autorais|back to|nordestes imagens/i.test(c[1])&&!ser[c[1]])ser[c[1]]=p}}
+ const ag=P.filter(isAgenda).slice(0,3);
+ app.innerHTML=`
+ <section class="hero"><a href="#p-${h.id}">${img(h)}</a><div><span class="kick tag b-${h.col==='k'?'k':h.col}">${esc(h.k)}</span><h1><a href="#p-${h.id}">${esc(h.t)}</a></h1><p>${esc(h.e)}</p><span class="by" style="font-size:14px">por <strong style="color:var(--ink)">${esc(h.a)}</strong> · ${dt(h.d)}</span></div></section>
+ <section class="mini" aria-label="Também em destaque">${mini.map(p=>`<article><a href="#p-${p.id}">${img(p)}</a><div><span class="kick c-${p.col}">${esc(p.k)}</span><h2><a href="#p-${p.id}">${esc(p.t)}</a></h2><span class="by">por ${esc(p.a)}</span></div></article>`).join('')}</section>
+ <section><div class="sh"><h2>Últimas publicações</h2><a href="#todas">Ver todas</a></div><div class="grid">${rest.slice(0,shown).map(card).join('')}</div>${shown<rest.length?'<button class="pill more" id="more">Carregar mais</button>':''}</section>
+ <section class="series"><div class="sh"><h2>Séries em andamento</h2><a href="#ed-series" style="color:var(--orange)">Todas as séries</a></div><div class="grid">${Object.entries(ser).slice(0,6).map(([n,p])=>`<a class="ser" href="#p-${p.id}">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:''}<span><strong>${esc(n)}</strong><span class="by">Último texto: ${dts(p.d)}</span></span></a>`).join('')}</div></section>
+ <section class="trio">
+  <div class="box" style="background:#F4F0E4"><h2>10 anos de BVPS</h2><p style="margin:0;color:#3D3B37">De março de 2017 a 2027: mais de 1.800 textos sobre o pensamento social brasileiro.</p><a href="#todas" class="back">Explorar o acervo</a></div>
+  <div class="box ag" style="border:1.5px solid var(--ink)"><h2>Recomenda e Agenda</h2>${ag.map(p=>`<a href="#p-${p.id}"><strong>${dts(p.d)}</strong><span>${esc(p.t)}</span></a>`).join('')}</div>
+  <section class="box nl" id="boletim"><h2>Boletim BVPS</h2><p style="margin:0;font-size:14px">Os novos textos do blog, uma vez por semana, no seu e-mail.</p><form id="nlf"><label for="em" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Seu e-mail</label><input id="em" type="email" placeholder="nome@exemplo.com" required><button class="pill">Assinar</button></form><p id="nlm" style="margin:0;font-size:13px"></p></section>
+ </section>`;
+ const mb=document.getElementById('more');if(mb)mb.onclick=()=>{const y=scrollY;shown+=12;home();scrollTo(0,y)};
+ document.getElementById('nlf').onsubmit=e=>{e.preventDefault();document.getElementById('nlm').textContent='Isto é só um teste: a inscrição ainda não está ligada a nenhum serviço.'};
+}
+function list(title,items,sub=''){
+ app.innerHTML=`<section><div class="sh"><h2>${esc(title)}</h2><a href="#inicio">Voltar ao início</a></div>${sub}${items.length?`<div class="grid">${items.map(card).join('')}</div>`:'<p class="empty">Nada encontrado entre os posts deste teste.</p>'}</section>`;
+}
+async function post(id){
+ const p=P.find(x=>String(x.id)===id);if(!p){home();return}
+ app.innerHTML=`<article class="art"><a class="back" href="#inicio">← Início</a><span class="kick c-${p.col}">${esc(p.k)}</span><h1>${esc(p.t)}</h1><div class="meta"><span>por <strong style="color:var(--ink)">${esc(p.a)}</strong></span><span>${dt(p.d)}</span><span>${p.c.map(c=>esc(c[1])).join(' · ')}</span></div><div class="body" id="body"><p class="empty">Carregando o texto…</p></div><p class="orig">Demonstração de layout: o texto completo está no blog do BVPS.</p></article>
+ <section><div class="sh"><h2>Leia também</h2></div><div class="grid">${P.filter(x=>x.id!==p.id&&x.k===p.k).concat(P.filter(x=>x.id!==p.id&&x.k!==p.k)).slice(0,3).map(card).join('')}</div></section>`;
+ try{if(!BODY){const r=await fetch('trechos.json');BODY=await r.json()}}catch(e){BODY={}}if(location.hash!=='#p-'+p.id)return;document.getElementById('body').innerHTML=`${p.img?`<img src="${esc(p.img)}" alt="">`:''}${BODY[p.id]||`<p>${esc(p.e)}</p>`}<p style="font:italic 15px/1.5 Inter,sans-serif;color:#5C5A55">[…] Este é um trecho inicial.</p><p><a class="pill" style="color:#fff;text-decoration:none" href="${esc(p.u)}" target="_blank" rel="noopener">Ler o texto completo no blog do BVPS</a></p>`;
+}
+let PG=null;
+async function page(slug){
+ app.innerHTML='<article class="art"><a class="back" href="#inicio">← Início</a><h1 id="pgt">Carregando…</h1><div class="body" id="body"></div></article>';
+ try{if(!PG){const r=await fetch('pages.json');PG=await r.json()}const p=PG[slug];if(!p){home();return}document.getElementById('pgt').textContent=p.t;document.getElementById('body').innerHTML=p.h}catch(e){document.getElementById('pgt').textContent='Não foi possível carregar esta página.'}
+}
+function route(){
+ const h=location.hash.slice(1);
+ document.querySelectorAll('.ed a').forEach(a=>a.classList.toggle('on',h==='ed-'+a.dataset.ed));
+ if(h.startsWith('p-'))post(h.slice(2));
+ else if(h.startsWith('ed-')){const e=ED.find(x=>x[0]===h.slice(3));if(e)list(e[1],P.filter(p=>inEd(p,e)));else home()}
+ else if(h.startsWith('pg-'))page(h.slice(3));
+ else if(h==='todas')list('Todas as publicações',P,`<p class="by" style="margin:-8px 0 20px">${P.length} posts neste teste, do mais recente ao mais antigo.</p>`);
+ else home();
+ if(started){const hd=document.querySelector('header');window.scrollTo(0,hd.offsetTop+hd.offsetHeight)}started=true;
+}
+let t;q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{const s=q.value.trim().toLowerCase();if(!s){route();return}const n=s.normalize('NFD').replace(/[̀-ͯ]/g,'');const f=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');list(`Busca: “${q.value.trim()}”`,P.filter(p=>f(p.t+' '+p.a+' '+p.k+' '+p.e+' '+p.c.map(c=>c[1]).join(' ')).includes(n)))},250)});
+addEventListener('hashchange',route);
+fetch('index.json').then(r=>r.json()).then(j=>{P=j;route()}).catch(()=>{app.innerHTML='<p class="empty">Não foi possível carregar os posts.</p>'});
+}
+</script>
+</body>
+</html>
